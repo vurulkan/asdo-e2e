@@ -1,0 +1,29 @@
+defaults: {}
+git:
+  protected_branches:
+  - main
+  - asdo-e2e/5ea028f2
+  provider: github
+  target_branch: asdo-e2e/5ea028f2
+plan:
+  index: plan.yaml
+project:
+  description: Python 3 standard library only.
+  id: demo
+  mode: preplanned
+  name: Demo
+protected_paths:
+- tests/**
+quality_gates:
+- command:
+  - /usr/bin/python3
+  - -m
+  - unittest
+  - discover
+  - -s
+  - tests
+  id: unit
+  kind: unit
+  required: true
+  timeout_s: 120
+schema_version: '1.0'
