@@ -1,0 +1,7 @@
+remote:
+  ci:
+    required:
+    - unit
+  host: github
+  repository: vurulkan/asdo-e2e
+schema_version: '1.0'
